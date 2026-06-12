@@ -1,0 +1,48 @@
+{
+  "name": "money-tracker",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n pc,pwa,srv -c cyan,green,yellow \"npm run dev:pc\" \"npm run dev:pwa\" \"npm run server:dev\"",
+    "dev:pc": "vite --config vite.pc.config.ts",
+    "dev:pwa": "vite --config vite.pwa.config.ts",
+    "server:dev": "tsx watch server/index.ts",
+    "build": "npm run build:pc && npm run build:pwa",
+    "build:pc": "vite build --config vite.pc.config.ts",
+    "build:pwa": "vite build --config vite.pwa.config.ts",
+    "start": "tsx server/index.ts",
+    "preview": "vite preview --config vite.pc.config.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.10.0",
+    "express": "^5.2.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.20.0",
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.9.3",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "concurrently": "^9.1.0",
+    "eslint": "^9.20.0",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "eslint-plugin-react-refresh": "^0.4.14",
+    "globals": "^15.14.0",
+    "tailwindcss": "^4.0.0",
+    "tsx": "^4.22.4",
+    "typescript": "~5.7.0",
+    "typescript-eslint": "^8.24.0",
+    "vite": "^6.1.0",
+    "vite-plugin-pwa": "^0.21.1",
+    "vitest": "^3.0.0"
+  }
+}
